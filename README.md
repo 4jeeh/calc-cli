@@ -1,114 +1,124 @@
 <div align="center">
 
-# ⚡ calc-cli
+<h1>calc-cli</h1>
 
-**A sleek, interactive CLI calculator crafted with Python.**
+<p>
+  Interactive terminal calculator written in Python with a Rich TUI, session history, result chaining, and zero-division guards.
+</p>
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-00e5ff.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-00e676.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg?style=flat-square)](https://github.com/psf/black)
-[![Tests: pytest](https://img.shields.io/badge/tests-pytest%20passing-00e676.svg?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/)
+<p>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Version-1.0.0-0F172A?style=flat-square" alt="Version 1.0.0" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.9+" /></a>
+  <a href="https://github.com/Textualize/rich"><img src="https://img.shields.io/badge/UI-Rich_TUI-00BFA5?style=flat-square" alt="Rich TUI" /></a>
+  <a href="#testing"><img src="https://img.shields.io/badge/pytest-15_passed-16A34A?style=flat-square&logo=pytest&logoColor=white" alt="pytest 15 passed" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-15803D?style=flat-square" alt="License MIT" /></a>
+</p>
 
-*Cyberpunk Dark / Cyan / Emerald TUI • Modular Python Architecture • Zero-Division Guard • Session History*
+<p>
+  <a href="#features">Features</a> &middot;
+  <a href="#commands-and-shortcuts">Commands</a> &middot;
+  <a href="#tech-stack">Tech Stack</a> &middot;
+  <a href="#quickstart">Quickstart</a> &middot;
+  <a href="#testing">Testing</a> &middot;
+  <a href="#project-structure">Project Structure</a> &middot;
+  <a href="#license">License</a>
+</p>
 
 </div>
 
----
+`calc-cli` is a modular command-line calculator built around four focused Python modules: pure arithmetic primitives (`core.py`), immutable session history (`history.py`), terminal presentation with `rich` (`ui.py`), and an interactive loop with a non-interactive `--demo` mode (`main.py`).
 
-## ✨ Key Features
+## Features
 
-- 🎨 **Cyberpunk Rich TUI** — Built with [`rich`](https://github.com/Textualize/rich) featuring rounded neon borders, high-contrast **Dark / Cyan / Emerald** styling, and structured terminal tables.
-- 🛡️ **Zero-Division & Input Guards** — Explicit `DivisionByZeroError` protection for division (`/`) and modulo (`%`) operations alongside resilient numeric validation.
-- 🧠 **Session Memory & `ans` Chaining** — Automatically records timestamped calculations in an interactive history table and lets you chain results using the `ans` keyword.
-- 🧩 **Clean Modular Architecture** — Strict separation of concerns across `core.py` (pure math), `history.py` (state & audit trail), `ui.py` (Rich presentation), and `main.py` (CLI controller).
-- 🧪 **Test-Driven Reliability** — Verified by a comprehensive `pytest` unit test suite covering arithmetic operations, edge cases, UI rendering, and interactive session flows.
+- Six arithmetic operations (`+`, `-`, `*`, `/`, `^`, `%`) mapped to numeric menu keys, symbols, and short command names (`add`, `sub`, `mul`, `div`, `pow`, `mod`).
+- Typed `DivisionByZeroError` guards for division and modulo operations, paired with input validation for non-numeric entries.
+- Session history stored as immutable `CalculationRecord` entries with timestamps, rendered in a formatted table on demand.
+- Result chaining via the `ans` keyword, allowing either operand to reuse the previous calculation's output.
+- High-contrast dark, cyan, and emerald terminal styling powered by `rich`, with automatic UTF-8 stream reconfiguration on Windows consoles.
+- Non-interactive `--demo` flag to preview the full TUI layout and sample calculations without typing into the prompt.
 
----
+## Commands and Shortcuts
 
-## 🚀 Quickstart
+| Menu Key | Shortcuts | Operation | Behavior |
+| :--- | :--- | :--- | :--- |
+| `1` | `+`, `add` | Addition | Computes `a + b` |
+| `2` | `-`, `sub` | Subtraction | Computes `a - b` |
+| `3` | `*`, `mul` | Multiplication | Computes `a * b` |
+| `4` | `/`, `div` | Division | Computes `a / b` with zero-division guard |
+| `5` | `^`, `pow` | Exponentiation | Computes `a ** b` |
+| `6` | `%`, `mod` | Modulo | Computes `a % b` with zero-division guard |
+| `H` | `hist`, `history` | Session History | Prints the timestamped calculation table |
+| `C` | `clear` | Clear History | Empties session history and resets `ans` |
+| `M` | `menu`, `help`, `?` | Show Menu | Displays the command reference table again |
+| `Q` | `exit`, `quit` | Quit | Exits the interactive loop cleanly |
 
-Run the entire installation and launch `calc-cli` with a **single command**:
+Type `ans` at either operand prompt to substitute the last calculated result.
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Language | Python `>=3.9` |
+| Terminal UI | `rich >=13.0.0` |
+| Packaging | PEP 621 (`pyproject.toml`, `setuptools >=61.0`) |
+| Testing & Formatting | `pytest >=8.0.0`, `black >=24.0.0` (line length 88) |
+
+## Quickstart
+
+Clone the repository, install the package in editable mode, and launch the CLI:
 
 ```bash
-git clone https://github.com/4jeeh/calc-cli.git && cd calc-cli && pip install -e . && calc-cli
+git clone https://github.com/4jeeh/calc-cli.git
+cd calc-cli
+pip install -e ".[dev]"
+calc-cli
 ```
 
-Want to preview the full TUI showcase non-interactively?
+To run the non-interactive TUI preview:
 
 ```bash
 python -m calc_cli.main --demo
 ```
 
----
+## Testing
 
-## ⌨️ Navigation & Shortcuts
+The test suite covers arithmetic functions, zero-division handling, history records, CLI dispatch, and Rich output rendering across four modules (`15 passed` under `pytest`):
 
-| Key | Shortcut | Operation | Description |
-| :---: | :---: | :--- | :--- |
-| `[1]` | `+` / `add` | **Addition** | Compute $a + b$ |
-| `[2]` | `-` / `sub` | **Subtraction** | Compute $a - b$ |
-| `[3]` | `*` / `mul` | **Multiplication** | Compute $a \times b$ |
-| `[4]` | `/` / `div` | **Division** | Compute $a \div b$ with zero-division guard |
-| `[5]` | `^` / `pow` | **Exponentiation** | Compute $a^b$ |
-| `[6]` | `%` / `mod` | **Modulo** | Compute $a \bmod b$ with zero-division guard |
-| `[H]` | `hist` | **Session History** | Render the timestamped session calculation table |
-| `[C]` | `clear` | **Clear History** | Reset session history and clear the `ans` register |
-| `[M]` | `menu` / `?` | **Show Menu** | Re-display the navigation and shortcut table |
-| `[Q]` | `exit` / `quit` | **Quit Application** | Exit `calc-cli` cleanly |
+| Test File | Coverage | Cases |
+| :--- | :--- | :---: |
+| `tests/test_core.py` | Arithmetic operations and `DivisionByZeroError` edge cases | 8 |
+| `tests/test_history.py` | Immutable `CalculationRecord` entries, `ans` state, and reset | 2 |
+| `tests/test_main.py` | Operator resolution, interactive loop, and `--demo` flow | 3 |
+| `tests/test_ui.py` | Rich panels, tables, and formatted output rendering | 2 |
 
-> **Pro Tip:** Type `ans` when prompted for the first or second number to automatically inject the previous calculation's result.
-
----
-
-## 🗂️ Project Structure
-
-```text
-calc-cli/
-├── src/
-│   └── calc_cli/
-│       ├── __init__.py   # Package metadata & version
-│       ├── core.py       # Pure mathematical functions & DivisionByZeroError guard
-│       ├── history.py    # Immutable CalculationRecord & session history manager
-│       ├── ui.py         # Rich TUI panels, tables, and Dark/Cyan/Emerald theme
-│       └── main.py       # Interactive CLI loop & --demo showcase runner
-├── tests/
-│   ├── test_core.py      # Unit tests for arithmetic & edge cases
-│   ├── test_history.py   # Unit tests for session history tracking
-│   ├── test_main.py      # Unit tests for CLI dispatcher & interactive loop
-│   └── test_ui.py        # Unit tests for Rich TUI component rendering
-├── .gitignore            # Standard Python gitignore
-├── LICENSE               # MIT License
-├── pyproject.toml        # Modern PEP 621 packaging & pytest/black config
-├── requirements.txt      # Runtime & test dependencies
-└── README.md             # Showcase documentation
-```
-
----
-
-## 🧪 Running Tests
-
-Execute the `pytest` suite from the repository root:
+Run the suite from the repository root:
 
 ```bash
 pytest
 ```
 
----
+## Project Structure
 
-## 📖 From CS101 Homework to Modern Open-Source CLI Tool
+```text
+calc-cli/
+├── src/
+│   └── calc_cli/
+│       ├── __init__.py   # Package metadata and version
+│       ├── core.py       # Pure arithmetic operations and DivisionByZeroError
+│       ├── history.py    # Immutable CalculationRecord and session history manager
+│       ├── ui.py         # Rich theme, panels, and table rendering
+│       └── main.py       # CLI entrypoint, interactive loop, and --demo runner
+├── tests/
+│   ├── test_core.py      # Arithmetic and edge-case tests
+│   ├── test_history.py   # Session history tests
+│   ├── test_main.py      # CLI dispatcher and session flow tests
+│   └── test_ui.py        # Rich TUI rendering tests
+├── pyproject.toml        # PEP 621 metadata, console script, pytest and black config
+├── requirements.txt      # Direct runtime and test dependencies
+├── LICENSE               # MIT License
+└── README.md
+```
 
-Every developer's journey starts with a humble script. `calc-cli` began life as `kalkulator.py`—a 45-line introductory Computer Science (`CS101`) homework assignment written in a single procedural `while True` loop with basic `print()` and `input()` statements.
+## License
 
-Rather than letting that early milestone gather dust, this repository reimagines what happens when foundational code is refactored with modern software engineering discipline:
-
-1. **Decoupled Architecture:** The monolithic script was decomposed into pure mathematical primitives (`core.py`), stateful session tracking (`history.py`), declarative terminal rendering (`ui.py`), and an entrypoint controller (`main.py`).
-2. **Human-Centered Terminal UX:** Plain stdout lines were replaced with a cyber-styled `rich` TUI featuring rounded panels, semantic color coding, operator shortcuts, and `ans` result chaining.
-3. **Engineering Rigor:** String-based error returns were upgraded to typed exceptions (`DivisionByZeroError`), backed by automated `pytest` verification and PEP 621 packaging.
-
-What started as a classroom exercise in basic control flow is now a clean, extensible, open-source command-line utility.
-
----
-
-## 📄 License
-
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for full details.
+Released under the [MIT License](LICENSE).
