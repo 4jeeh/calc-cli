@@ -30,3 +30,13 @@ def test_history_clear_resets_session():
     assert len(history) == 0
     assert history.last_result is None
     assert history.get_entries() == []
+
+
+def test_history_rolls_over_without_reusing_indices():
+    history = CalculationHistory()
+    for i in range(105):
+        history.add_entry(i, "+", 1, i + 1)
+    assert len(history) == 100
+    assert history.get_entries()[0].index == 6
+    assert history.get_entries()[-1].index == 105
+    assert history.last_result == 105

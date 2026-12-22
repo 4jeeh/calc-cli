@@ -1,3 +1,3 @@
-"""calc-cli: A sleek, interactive CLI calculator crafted with Python."""
+"""Calc CLI, a decimal calculator for terminals and scripts."""
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

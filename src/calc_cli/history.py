@@ -1,69 +1,57 @@
-"""Session calculation history tracking for calc-cli."""
+"""Bounded, in-memory calculation history."""
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass
 from datetime import datetime
+from decimal import Decimal
 
-from calc_cli.core import format_number
+from calc_cli.core import Number, decimal_value, format_number
+
+HISTORY_LIMIT = 100
 
 
 @dataclass(frozen=True)
 class CalculationRecord:
-    """Immutable record representing a single completed calculation."""
-
     index: int
-    operand_a: float
-    operator: str
-    operand_b: float
-    result: float
+    source: str
+    result: Decimal
     timestamp: str
 
     @property
     def expression(self) -> str:
-        """Return a formatted human-readable equation string."""
-        lhs = f"{format_number(self.operand_a)} {self.operator} {format_number(self.operand_b)}"
-        return f"{lhs} = {format_number(self.result)}"
+        return f"{self.source} = {format_number(self.result)}"
 
 
 class CalculationHistory:
-    """In-memory session store for completed calculations."""
-
     def __init__(self) -> None:
-        self._entries: list[CalculationRecord] = []
+        self._entries: deque[CalculationRecord] = deque(maxlen=HISTORY_LIMIT)
 
-    def add_entry(
-        self,
-        operand_a: float,
-        operator: str,
-        operand_b: float,
-        result: float,
-    ) -> CalculationRecord:
-        """Record a new calculation in the current session history."""
-        record = CalculationRecord(
-            index=len(self._entries) + 1,
-            operand_a=float(operand_a),
-            operator=operator,
-            operand_b=float(operand_b),
-            result=float(result),
+    def record(self, source: str, result: Decimal) -> CalculationRecord:
+        entry = CalculationRecord(
+            index=self._entries[-1].index + 1 if self._entries else 1,
+            source=source,
+            result=result,
             timestamp=datetime.now().strftime("%H:%M:%S"),
         )
-        self._entries.append(record)
-        return record
+        self._entries.append(entry)
+        return entry
+
+    def add_entry(
+        self, operand_a: Number, operator: str, operand_b: Number, result: Number
+    ) -> CalculationRecord:
+        source = f"{format_number(operand_a)} {operator} {format_number(operand_b)}"
+        return self.record(source, decimal_value(result))
 
     def get_entries(self) -> list[CalculationRecord]:
-        """Return a shallow copy of all recorded calculation entries."""
         return list(self._entries)
 
     @property
-    def last_result(self) -> float | None:
-        """Return the most recent calculation result, or None if history is empty."""
-        if not self._entries:
-            return None
-        return self._entries[-1].result
+    def last_result(self) -> Decimal | None:
+        return self._entries[-1].result if self._entries else None
 
     def clear(self) -> None:
-        """Clear all recorded calculations for the active session."""
         self._entries.clear()
 
     def __len__(self) -> int:

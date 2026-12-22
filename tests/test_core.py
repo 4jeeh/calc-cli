@@ -80,3 +80,29 @@ def test_format_number_strips_trailing_zero_on_whole_floats():
     assert format_number(42.0) == "42"
     assert format_number(-0.0) == "0"
     assert format_number(3.14159) == "3.14159"
+
+
+@pytest.mark.parametrize(
+    ("op", "left", "right", "expected"),
+    [
+        ("+", 0.1, 0.2, "0.3"),
+        ("%", 0.3, 0.1, "0"),
+        ("%", -5, 3, "1"),
+        ("%", 5, -3, "-1"),
+        ("+", 999999999999999999, 2, "1000000000000000001"),
+        ("^", 0, 0, "1"),
+        ("/", 1, 3, "0.3333333333333333333333333333"),
+    ],
+)
+def test_decimal_engine(op, left, right, expected):
+    from decimal import Decimal
+
+    assert calculate(op, left, right) == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("a", "b"), [(0, -1), (-1, 0.5), (10, 10001), (float("nan"), 0), (float("inf"), 2)]
+)
+def test_invalid_real_power(a, b):
+    with pytest.raises(ValueError):
+        power(a, b)

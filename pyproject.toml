@@ -1,53 +1,55 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "calc-cli"
-version = "1.0.0"
-description = "A sleek, interactive CLI calculator crafted with Python."
+dynamic = ["version"]
+description = "Decimal calculator for interactive terminals, shell commands and pipes."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
-authors = [
-    { name = "4jeeh" }
-]
-keywords = ["calculator", "cli", "tui", "rich", "terminal", "math"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "4jeeh"}]
+keywords = ["calculator", "cli", "terminal", "decimal"]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
-    "Intended Audience :: Developers",
-    "Intended Audience :: Education",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Mathematics",
     "Topic :: Utilities",
 ]
-dependencies = [
-    "rich>=13.0.0",
-]
+dependencies = ["rich>=13.0.0"]
+
+[project.urls]
+Repository = "https://github.com/4jeeh/calc-cli"
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0.0",
-    "black>=24.0.0",
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.11",
+    "mypy>=1.10,<1.19",
+    "build>=1.2",
 ]
 
 [project.scripts]
 calc-cli = "calc_cli.main:main"
 
+[tool.setuptools.dynamic]
+version = {attr = "calc_cli.__version__"}
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
 testpaths = ["tests"]
-addopts = "-v"
 
-[tool.black]
-line-length = 88
-target-version = ["py39"]
+[tool.ruff]
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "BLE", "S110", "S307", "S102"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true

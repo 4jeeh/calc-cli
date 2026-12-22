@@ -1,2 +1,2 @@
-rich>=13.0.0
-pytest>=8.0.0
+# Install this project and its runtime dependencies.
+.
